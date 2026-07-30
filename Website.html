@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purachet Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-main: #f5f5f7;
+            --card-bg: #ffffff;
+            --text-main: #1d1d1f;
+            --text-sub: #515154;
+            --accent: #2b2b2b;
+            --border: #e2e2e7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Header Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.2rem 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-sub);
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 0.4rem 0.2rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a.active {
+            color: #000000;
+            font-weight: 700;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #000000;
+            border-radius: 2px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 3.5rem 3rem;
+            margin-bottom: 3.5rem;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+            border-bottom: 3px solid var(--text-main);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Hero Section */
+        #home {
+            padding: 3rem 2.5rem;
+        }
+
+        .hero-images-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-img-box {
+            width: 100%;
+            height: 320px;
+            background-color: #e5e5ea;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .hero-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-title-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .hero-p {
+            font-size: 6.5rem;
+            font-weight: 800;
+            line-height: 0.85;
+        }
+
+        .hero-text-group h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+        }
+
+        .hero-text-group h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            letter-spacing: 2px;
+        }
+
+        /* About Section */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 3rem;
+        }
+
+        .about-profile-img {
+            width: 100%;
+            height: 420px;
+            background-color: #e5e5ea;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .education-sec {
+            margin-top: 2rem;
+        }
+
+        .sub-heading {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            color: var(--text-main);
+        }
+
+        /* Timeline */
+        .timeline-wrapper {
+            position: relative;
+            padding-left: 35px;
+        }
+
+        .timeline-wrapper::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 8px;
+            bottom: 25px;
+            width: 2px;
+            background-color: #000;
+            z-index: 1;
+        }
+
+        .edu-item {
+            position: relative;
+            margin-bottom: 1.8rem;
+        }
+
+        .edu-item::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            background-color: #fff;
+            border: 2px solid #000;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .edu-item::after {
+            content: '';
+            position: absolute;
+            left: -31px;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            background-color: #000;
+            border-radius: 50%;
+            z-index: 3;
+        }
+
+        .edu-item strong {
+            display: block;
+            color: var(--text-sub);
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-column {
+            background: #fafafa;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.8rem;
+        }
+
+        .skill-column h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .skill-column ul {
+            list-style: none;
+        }
+
+        .skill-column li {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        .skill-column li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--text-sub);
+        }
+
+        /* Projects Section */
+        .project-category {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2.5rem 0 1.2rem;
+            border-left: 5px solid var(--text-main);
+            padding-left: 1rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .project-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 240px;
+            background-color: #e5e5ea;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .project-info {
+            padding: 1.5rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            flex-grow: 1;
+        }
+
+        .project-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .project-info p {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-view, .btn-image {
+            display: inline-block;
+            text-align: center;
+            background: var(--text-main);
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+            margin-top: auto;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-view:hover, .btn-image:hover {
+            opacity: 0.85;
+        }
+
+        /* Image Popup Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 85%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            object-fit: contain;
+        }
+
+        .modal-caption {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            text-align: center;
+            color: #fff;
+            padding: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Activities Section */
+        .act-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .act-card {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 2rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            background: #fafafa;
+            align-items: center;
+        }
+
+        .act-img {
+            width: 100%;
+            height: 225px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #e5e5ea;
+            cursor: pointer;
+        }
+
+        .act-info {
+            display: flex;
+            flex-direction: column;
+            border-left: 4px solid var(--text-main);
+            padding-left: 1.2rem;
+        }
+
+        .act-date {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .act-desc {
+            font-size: 1rem;
+            color: var(--text-sub);
+            line-height: 1.6;
+        }
+
+        /* Certifications Section */
+        .cert-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .cert-card {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 2rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.2rem;
+            align-items: center;
+            background: #fafafa;
+        }
+
+        .cert-img {
+            width: 100%;
+            height: 225px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #e5e5ea;
+            cursor: pointer;
+        }
+
+        .cert-desc {
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        /* Contact Section */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .contact-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 10px;
+            background-color: #e5e5ea;
+        }
+
+        .contact-info {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-info i {
+            font-size: 1.6rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .contact-info a {
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-images-grid, .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .about-layout, .act-card, .cert-card, .contact-layout {
+                grid-template-columns: 1fr;
+            }
+            .act-img, .cert-img {
+                height: 260px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-images-grid, .skills-grid, .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-img-box {
+                height: 250px;
+            }
+            .hero-p {
+                font-size: 4rem;
+            }
+            .hero-text-group h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About Me</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#activities" class="nav-link">Activities</a></li>
+                <li><a href="#certifications" class="nav-link">Certifications</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. HOME -->
+        <section id="home">
+            <div class="hero-images-grid">
+               <div class="hero-img-box"><img src="https://i.postimg.cc/CxzBHW3P/S-57204745.jpg" alt="Purachet 1"></div>
+                <div class="hero-img-box"><img src="https://i.postimg.cc/JzGDc9fZ/S-57204742.jpg" alt="Purachet 2"></div>
+                <div class="hero-img-box"><img src="https://i.postimg.cc/GmH8JZWF/S-57204744.jpg" alt="Purachet 3"></div>
+                <div class="hero-img-box"><img src="https://i.postimg.cc/J4THX12D/S-57204743.jpg" alt="Purachet 4"></div>
+            </div>
+            <div class="hero-title-container">
+                <div class="hero-p">P</div>
+                <div class="hero-text-group">
+                    <h1>ORTFOLIO</h1>
+                    <h2>URACHET KAEWCHAROENCHAI</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT ME -->
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-layout">
+                <img class="about-profile-img" src="https://i.postimg.cc/BnXLcdrx/S-57204747.jpg" alt="Purachet Kaewcharoenchai">
+                <div class="about-text">
+                    <p>สวัสดีครับ ผม ปุรเชษฐ์ แก้วเจริญชัย นักศึกษาชั้นปีที่ 4 คณะเทคโนโลยีสารสนเทศและนวัตกรรม สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยกรุงเทพ มีความสนใจในการพัฒนา Web Application โดยเฉพาะการออกแบบโครงสร้างระบบ ผมมีความเชี่ยวชาญในการพัฒนา Full-Stack Application โดยใช้ NestJS สำหรับ Backend และ Nuxt.js ในฝั่ง Frontend รวมถึงการจัดการระบบฐานข้อมูลและการปรับแต่งประสิทธิภาพของระบบ ผมเป็นคนชอบเรียนรู้เทคโนโลยีใหม่ๆ มุ่งมั่น และพร้อมที่จะเปิดรับโอกาสในการเข้ามาร่วมสร้างสรรค์ผลงานดีๆ ร่วมกับทีมครับ</p>
+                    
+                    <p>Hello, my name is Purachet Kaewcharoenchai. I am a fourth-year student in the Faculty of Information Technology and Innovation, majoring in Information Technology at Bangkok University. I am passionate about Web Application development, especially system architecture design. I have experience in Full-Stack application development, using NestJS for backend development and Nuxt.js for frontend development. In addition, I have knowledge of database management and system performance optimization. I enjoy learning new technologies, continuously improving my skills, and taking on new challenges. I am highly motivated and eager to contribute my knowledge and abilities while collaborating with a team to create high-quality solutions.</p>
+
+                    <div class="education-sec">
+                        <h3 class="sub-heading">Education</h3>
+                        <div class="timeline-wrapper">
+                            <div class="edu-item">
+                                <strong>2023-Recently</strong>
+                                <p>Bangkok University<br>Bachelor of Science in Information Technology<br>School of Information Technology and Innovation<br>GPA: 3.42</p>
+                            </div>
+                            <div class="edu-item">
+                                <strong>2016-2022</strong>
+                                <p>Taweethapisek school<br>Program: Science-Math<br>GPA: 2.76</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SKILLS -->
+        <section id="skills">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-column">
+                    <h3>Web Development</h3>
+                    <ul>
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>JavaScript</li>
+                        <li>Bootstrap 5</li>
+                        <li>Vue.js</li>
+                        <li>Nest.JS</li>
+                        <li>API Integration</li>
+                        <li>RESTful API Development</li>
+                    </ul>
+                </div>
+                <div class="skill-column">
+                    <h3>Database & Software</h3>
+                    <ul>
+                        <li>MySQL</li>
+                        <li>SQL</li>
+                        <li>Database Design & Management</li>
+                        <li>Python</li>
+                        <li>Git & GitHub</li>
+                        <li>Docker</li>
+                        <li>Visual Studio Code</li>
+                    </ul>
+                </div>
+                <div class="skill-column">
+                    <h3>Automation & Productivity Tools</h3>
+                    <ul>
+                        <li>UiPath</li>
+                        <li>AppSheet</li>
+                        <li>Microsoft Excel</li>
+                        <li>Google Sheets</li>
+                        <li>Microsoft Word</li>
+                        <li>Google Colab</li>
+                    </ul>
+                </div>
+                <div class="skill-column">
+                    <h3>Languages</h3>
+                    <ul>
+                        <li>Thai (Native)</li>
+                        <li>English (Intermediate)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PROJECTS -->
+        <section id="projects">
+            <h2 class="section-title">Projects</h2>
+            
+            <div class="project-category">Websites</div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img class="project-img" src="YOUR_IMAGE_URL_HERE" alt="SUSHIMO" onclick="openModal(this)">
+                    <div class="project-info">
+                        <h4>SUSHIMO</h4>
+                        <p>พัฒนาเว็บไซต์สั่งอาหาร SUSHIMO (Backend)</p>
+                        <a href="#" class="btn-view">ดูเว็บไซต์</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img class="project-img" src="https://i.postimg.cc/59CnJDTS/image.png" alt="ROOMIO" onclick="openModal(this)">
+                    <div class="project-info">
+                        <h4>ROOMIO</h4>
+                        <p>พัฒนาเว็บไซต์จองที่พัก ROOMIO (Backend)</p>
+                        <a href="https://roomio-frontend.onrender.com/" class="btn-view">ดูเว็บไซต์</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img class="project-img" src="https://i.postimg.cc/bwCGCMZc/image.png" alt="LOCKSYNC" onclick="openModal(this)">
+                    <div class="project-info">
+                        <h4>LOCKSYNC</h4>
+                        <p>พัฒนาเว็บไซต์จองล็อคตลาดนัด LOCKSYNC (Backend)</p>
+                        <a href="https://locksync-gtvy.onrender.com/" class="btn-view">ดูเว็บไซต์</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img class="project-img" src="https://i.postimg.cc/CLHYxq05/image.png" alt="WALLET TRACK" onclick="openModal(this)">
+                    <div class="project-info">
+                        <h4>WALLET TRACK</h4>
+                        <p>เว็บแอปพลิเคชันสำหรับบันทึกและติดตามรายรับ–รายจ่าย ช่วยให้ติดตามและควบคุมการใช้เงินได้สะดวกยิ่งขึ้น</p>
+                        <a href="https://icepurachet.github.io/wallet-track/" class="btn-view">ดูเว็บไซต์</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-category">Database Design</div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img class="project-img" src="https://i.postimg.cc/4xVZgPVn/image.png" alt="Noodle Shop ERD" onclick="openModal(this)">
+                    <div class="project-info">
+                        <h4>Noodle Shop</h4>
+                        <p>ออกแบบ Entity Relationship Diagram สำหรับระบบสั่งอาหารร้านก๋วยเตี๋ยว เพื่อกำหนดโครงสร้างฐานข้อมูลและความสัมพันธ์ระหว่างข้อมูลภายในระบบ</p>
+                        <button class="btn-image" onclick="openModalByBtn(this)">ดูรูปภาพ</button>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img class="project-img" src="https://i.postimg.cc/FKx4fKPX/image.png" alt="Sushi Shop ERD" onclick="openModal(this)">
+                    <div class="project-info">
+                        <h4>Sushi Shop</h4>
+                        <p>ออกแบบ Entity Relationship Diagram สำหรับการทำงานของเว็บไซต์ระบบสั่งอาหารร้านซูชิ รองรับตั้งแต่การจัดการข้อมูลผู้ใช้งาน ระบบสมาชิก การจัดการหมวดหมู่และเมนูอาหาร ไปจนถึงระบบตะกร้าสินค้าและการชำระเงิน</p>
+                        <button class="btn-image" onclick="openModalByBtn(this)">ดูรูปภาพ</button>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img class="project-img" src="https://i.postimg.cc/xCxVR4Dq/Screenshot-2026-07-29-131840.png" alt="Roomio Booking Room ERD" onclick="openModal(this)">
+                    <div class="project-info">
+                        <h4>Roomio Booking Room</h4>
+                        <p>ออกแบบ Entity Relationship Diagram ให้รองรับกระบวนการทำงานหลักของระบบจองโรงแรม ตั้งแต่การจัดการข้อมูลเจ้าของโรงแรม โรงแรม ห้องพัก สิ่งอำนวยความสะดวก รูปภาพ สถานที่ใกล้เคียง และแพ็กเกจทัวร์ ไปจนถึงการลงทะเบียนผู้ใช้งาน การจองห้องพัก การจองทัวร์ และการชำระเงิน</p>
+                        <button class="btn-image" onclick="openModalByBtn(this)">ดูรูปภาพ</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ACTIVITIES -->
+        <section id="activities">
+            <h2 class="section-title">Activities</h2>
+            <div class="act-list">
+                <div class="act-card">
+                    <img class="act-img" src="https://i.postimg.cc/RZ7r8Fxn/image.png" alt="CYBERSECURITY DAY Activity" onclick="openModal(this)">
+                    <div class="act-info">
+                        <div class="act-date">9 พฤษภาคม 2568</div>
+                        <div class="act-desc">เข้าร่วมงาน CYBERSECURITY DAY & IT EMPOWERING และ MINI JOB FAIR FOR TECH INDUSTRY ร่วมกับเวิร์คอินเทค โดยได้ร่วมพูดคุยและสร้างเครือข่ายกับตัวแทนจากบริษัทชั้นนำด้านไอที พร้อมรับฟังข้อมูลเกี่ยวกับแนวโน้มตลาดแรงงานและเส้นทางอาชีพในสายเทคโนโลยี</div>
+                    </div>
+                </div>
+
+                <div class="act-card">
+                    <img class="act-img" src="https://i.postimg.cc/7hJ7Pjqz/image.png" alt="BU CYBER FORTRESS CHALLENGE Activity" onclick="openModal(this)">
+                    <div class="act-info">
+                        <div class="act-date">10 กุมภาพันธ์ 2569</div>
+                        <div class="act-desc">เข้าร่วมงาน BU CYBER FORTRESS CHALLENGE & CAREER EXPO โดยได้พูดคุยกับฝ่ายทรัพยากรบุคคล (HR) และผู้เชี่ยวชาญจากบริษัทชั้นนำ เพื่อเรียนรู้ความต้องการของตลาดแรงงานและเตรียมความพร้อมสำหรับการฝึกงานและสหกิจศึกษา</div>
+                    </div>
+                </div>
+
+                <div class="act-card">
+                    <img class="act-img" src="https://i.postimg.cc/7hFctvBg/image.png" alt="IT EMPOWERING DAY Activity" onclick="openModal(this)">
+                    <div class="act-info">
+                        <div class="act-date">21 พฤษภาคม 2569</div>
+                        <div class="act-desc">เข้าร่วมงาน IT EMPOWERING DAY: IN THE ERA OF AI เพื่อเรียนรู้การประยุกต์ใช้เทคโนโลยีปัญญาประดิษฐ์ (AI) ในภาคอุตสาหกรรม และพัฒนาทักษะที่จำเป็นสำหรับการทำงานในยุคดิจิทัล</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CERTIFICATIONS -->
+        <section id="certifications">
+            <h2 class="section-title">Certifications</h2>
+            <div class="cert-list">
+                <div class="cert-card">
+                    <img class="cert-img" src="https://i.postimg.cc/4ycZxQqx/Screenshot-2026-07-27-134726.png" alt="Cybersecurity Certification" onclick="openModal(this)">
+                    <div class="cert-desc">ได้รับประกาศนียบัตรผ่านการอบรม CYBERSECURITY FOUNDATION COURSE (21 ชั่วโมง) จากสำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ (สกมช. / NCSA) เพื่อพัฒนาความรู้ด้านความมั่นคงปลอดภัยไซเบอร์และการป้องกันภัยคุกคามทางดิจิทัล</div>
+                </div>
+                <div class="cert-card">
+                    <img class="cert-img" src="https://i.postimg.cc/W15Rjyzn/image.png" alt="Smart Products Certification" onclick="openModal(this)">
+                    <div class="cert-desc">ผ่านการอบรมหลักสูตร SMART PRODUCTS: ออกแบบเพื่อโลก ตอบโจทย์เทรนด์นวัตกรรม ภายใต้โครงการ CREATIVE CAREER 2021 โดย CEA และ TCDC เพื่อเสริมความรู้ด้านการออกแบบผลิตภัณฑ์ นวัตกรรม และการพัฒนาสินค้าให้ตอบโจทย์ตลาดยุคใหม่</div>
+                </div>
+                <div class="cert-card">
+                    <img class="cert-img" src="https://i.postimg.cc/vBgw0vQj/Screenshot-2026-07-28-230220.png" alt="Python Highschool Camp" onclick="openModal(this)">
+                    <div class="cert-desc">ผ่านการอบรม PYTHON HIGHSCHOOL CAMP เพื่อพัฒนาทักษะการเขียนโปรแกรมภาษา PYTHON และเสริมพื้นฐานด้านการคิดเชิงตรรกะและการแก้ปัญหาด้วยการเขียนโปรแกรม</div>
+                </div>
+                <div class="cert-card">
+                    <img class="cert-img" src="https://i.postimg.cc/Bb290QPh/Screenshot-2026-07-28-230239.png" alt="ONCES Certification" onclick="openModal(this)">
+                    <div class="cert-desc">เข้าร่วมกิจกรรมห้องเรียนจำลอง วิศวกรรมคอมพิวเตอร์ โดย ONCES THAILAND เพื่อเสริมความรู้และสร้างความเข้าใจเกี่ยวกับพื้นฐานวิศวกรรมคอมพิวเตอร์ รวมถึงแนวทางการศึกษาต่อและการประกอบอาชีพในสายเทคโนโลยี</div>
+                </div>
+                <div class="cert-card">
+                    <img class="cert-img" src="https://i.postimg.cc/Y2Fwg8DF/Screenshot-2026-07-28-230341.png" alt="Essential Engineering Certification" onclick="openModal(this)">
+                    <div class="cert-desc">เข้าร่วมค่ายวิชาการ ESSENTIAL ENGINEERING โดย CHANGE EDUCATION เพื่อพัฒนาความรู้พื้นฐานด้านวิศวกรรม เสริมทักษะการคิดวิเคราะห์ และเรียนรู้แนวทางการศึกษาต่อในสาขาวิศวกรรมศาสตร์</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT -->
+        <section id="contact">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-layout">
+                <img class="contact-img" src="https://i.postimg.cc/CxzBHW3P/S-57204745.jpg" alt="Purachet Contact">
+                <ul class="contact-info">
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>purachet.kaew@bumail.net</span>
+                    </li>
+                    <li>
+                        <i class="fa-brands fa-line"></i>
+                        <span>icepurachet</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>062-610-4062</span>
+                    </li>
+                    <li>
+                        <i class="fa-brands fa-github"></i>
+                        <a href="https://github.com/icepurachet" target="_blank">https://github.com/icepurachet</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Image Modal Structure -->
+    <div id="imageModal" class="modal" onclick="closeModal(event)">
+        <span class="modal-close" onclick="closeModalDirect()">&times;</span>
+        <img class="modal-content" id="imgModalSrc">
+        <div class="modal-caption" id="imgModalCaption"></div>
+    </div>
+
+    <script>
+        function openModal(imgElement) {
+            var modal = document.getElementById("imageModal");
+            var modalImg = document.getElementById("imgModalSrc");
+            var captionText = document.getElementById("imgModalCaption");
+            
+            modal.style.display = "block";
+            modalImg.src = imgElement.src;
+            captionText.innerHTML = imgElement.alt;
+        }
+
+        function openModalByBtn(btnElement) {
+            var card = btnElement.closest('.project-card');
+            var img = card.querySelector('.project-img');
+            openModal(img);
+        }
+
+        function closeModalDirect() {
+            document.getElementById("imageModal").style.display = "none";
+        }
+
+        function closeModal(event) {
+            if (event.target.id === "imageModal") {
+                document.getElementById("imageModal").style.display = "none";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const sections = document.querySelectorAll("section");
+            const navLinks = document.querySelectorAll(".nav-link");
+
+            function activateNavOnScroll() {
+                let currentSection = "";
+
+                sections.forEach((section) => {
+                    const sectionTop = section.offsetTop - 150;
+                    const sectionHeight = section.offsetHeight;
+
+                    if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                        currentSection = section.getAttribute("id");
+                    }
+                });
+
+                navLinks.forEach((link) => {
+                    link.classList.remove("active");
+                    if (link.getAttribute("href") === "#" + currentSection) {
+                        link.classList.add("active");
+                    }
+                });
+            }
+
+            window.addEventListener("scroll", activateNavOnScroll);
+            activateNavOnScroll();
+        });
+    </script>
+
+</body>
+</html>
